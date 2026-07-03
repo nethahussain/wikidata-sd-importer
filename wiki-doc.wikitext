@@ -1,0 +1,58 @@
+{{Userscript|name=SD Importer|code=User:Netha Hussain/sd-importer.js|doc=User:Netha Hussain/sd-importer|noref=yes}}
+
+'''SD Importer''' is a user script that helps you add [[Wikipedia:Short description|short descriptions]] to English Wikipedia articles by importing them from [[Wikidata]], working one [[Help:Category|category]] at a time. It finds articles in a chosen category that have '''no local short description''' but '''do have an English description on Wikidata''', shows you that description, and lets you add it – as-is or after editing – in a single click (or a single keypress).
+
+It was written for work on Kerala- and medicine-related articles, but it works on any category.
+
+== What it does ==
+* You choose a category (with autocomplete and preset suggestions).
+* It lists the articles in that category (namespace 0) that are missing a local <code><nowiki>{{Short description}}</nowiki></code> but have an English Wikidata description.
+* For each, it shows the Wikidata description in an editable box (with the first letter capitalised to match [[Wikipedia:Short description#Formatting|WP:SDFORMAT]]; the untouched Wikidata text is shown underneath).
+* You click '''Import''' – or edit the text and press '''Enter''' – to add <code><nowiki>{{Short description|…}}</nowiki></code> to the top of the article.
+
+== Installation ==
+Add the following line to your [[Special:MyPage/common.js|common.js]] and save, then bypass your browser cache ({{key press|Ctrl|F5}} or {{key press|⌘|⇧|R}}):
+
+<syntaxhighlight lang="javascript">
+mw.loader.load('//en.wikipedia.org/w/index.php?title=User:Netha_Hussain/sd-importer.js&action=raw&ctype=text/javascript');
+</syntaxhighlight>
+
+A link labelled '''SD Importer''' will then appear in the '''Tools''' menu (in the sidebar / page-tools panel) on every page.
+
+The script only runs on English Wikipedia.
+
+== Usage ==
+# Open any page and click '''SD Importer''' in the Tools menu.
+# Type a category (for example ''Hospitals in Kerala'' or ''Infectious diseases'') or click a preset chip. Recently used categories are remembered.
+# Optionally choose a '''sub-categories''' depth (none / 1 / 2 / 3 levels) to also crawl articles from sub-categories. The status line shows live progress.
+# '''Hover over an article title''' to see the first sentences of its lead section – handy for judging whether the Wikidata description actually fits.
+# Review each description, then '''Import''' / '''Skip''', or edit the box and press '''Enter'''. '''Import all shown''' processes every listed row in turn.
+
+== Features ==
+* Category search with live autocomplete and preset / recently-used chips.
+* Sub-category crawling up to three levels deep – cycle-safe and capped (150 categories, 5,000 articles per run) with a live progress readout.
+* Hover preview of each article's lead section.
+* Editable description boxes so you can import a Wikidata description verbatim or tweak it first.
+* Press '''Enter''' in a box to import that row; or use '''Import all shown'''.
+* Bulk import pauses briefly between edits to be gentle on the API.
+
+== How "missing" is detected ==
+English Wikipedia's API does not serve Wikidata "central" descriptions as a fallback, so the script uses two steps: it asks enwiki which category members lack a local short description but have a linked Wikidata item, then asks [[d:|wikidata.org]] directly for those items' English descriptions. Only articles that clear both checks are listed.
+
+== Notes and good practice ==
+* '''Always read the description before importing.''' Wikidata descriptions can be too generic or simply wrong (e.g. ''"building in India"'', ''"hospital"''). Edit the box to something useful first.
+* Short descriptions should follow [[Wikipedia:Short description#Formatting|WP:SDFORMAT]]: begin with a capital letter, avoid a leading ''A''/''An''/''The'', no full stop, and aim for roughly 40 characters.
+* The script will not overwrite anything: at import time it re-checks the wikitext and '''skips''' any article that already contains a <code><nowiki>{{Short description}}</nowiki></code> (including <code><nowiki>{{Short description|none}}</nowiki></code>) or is a redirect.
+* You are responsible for your own edits – please review each description rather than importing blindly, especially in large batches.
+
+== Limitations ==
+* Articles only (namespace 0); sub-categories up to three levels deep; up to 5,000 articles / 150 categories per run.
+* Only English (<code>en</code>) Wikidata descriptions are read.
+
+== Feedback ==
+Bug reports and suggestions are welcome on the [[User talk:Netha Hussain|talk page]].
+
+== Licence ==
+Released into the public domain (CC0) – reuse and adapt freely.
+
+<!-- The script source lives at [[User:Netha Hussain/sd-importer.js]]. -->
